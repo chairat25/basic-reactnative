@@ -25,27 +25,30 @@ import {
 } from 'lucide-react-native';
 import MenuItem from '../components/item/MenuItem';
 import HeaderSection from '../components/header/HeaderSection';
+import { useAuth } from '../context/AuthContext';
 
 export default function SettingsScreen() {
-    // ─── STATE MOCKUP ───
-    const [isDarkMode, setIsDarkMode] = useState(false);
-    const [isLargeFont, setIsLargeFont] = useState(false);
-    const [notificationsEnabled, setNotificationsEnabled] = useState(true);
-    const [rainAlert, setRainAlert] = useState(true);
-    const [stormAlert, setStormAlert] = useState(true);
-    const [heatAlert, setHeatAlert] = useState(true);
+    const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+    const [isLargeFont, setIsLargeFont] = useState<boolean>(false);
+    const [notificationsEnabled, setNotificationsEnabled] = useState<boolean>(true);
+    const [rainAlert, setRainAlert] = useState<boolean>(true);
+    const [stormAlert, setStormAlert] = useState<boolean>(true);
+    const [heatAlert, setHeatAlert] = useState<boolean>(true);
 
-    // Mock User Data
+
     const user = {
         name: 'ลุงสมชาย ใจดี',
         location: 'อ.แม่ริม จ.เชียงใหม่',
-        avatarUrl: 'https://i.pravatar.cc/150?img=11', // รูปตัวอย่าง
+        avatarUrl: 'https://i.pravatar.cc/150?img=11', 
     };
 
     const handleToggle = (setter: React.Dispatch<React.SetStateAction<boolean>>, value: boolean) => {
-        // เพิ่ม feedback หรือบันทึกค่าลง Storage ที่นี่
         setter(!value);
     };
+
+    const { logout } = useAuth();
+    
+    // ... existing code ...
 
     const handleLogout = () => {
         Alert.alert(
@@ -53,7 +56,7 @@ export default function SettingsScreen() {
             'คุณต้องการออกจากระบบใช่หรือไม่?',
             [
                 { text: 'ยกเลิก', style: 'cancel' },
-                { text: 'ออกจากระบบ', style: 'destructive', onPress: () => console.log('Logged out') },
+                { text: 'ออกจากระบบ', style: 'destructive', onPress: () => logout() },
             ]
         );
     };
@@ -64,12 +67,9 @@ export default function SettingsScreen() {
                 showsVerticalScrollIndicator={false}
                 contentContainerClassName="pb-10"
             >
-                {/* ─── HEADER ─── */}
                 <View className="px-5 py-4 bg-white shadow-sm mb-2">
                     <Text className="text-3xl font-bold text-green-900">ตั้งค่า</Text>
                 </View>
-
-                {/* ─── 1. USER PROFILE ─── */}
                 <TouchableOpacity
                     activeOpacity={0.8}
                     className="flex-row items-center p-5 bg-white mb-2"

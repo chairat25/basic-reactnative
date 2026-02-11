@@ -3,7 +3,6 @@ import { View, Text, Modal, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RegionWeather, ProvinceWeather, useWeatherSimulation } from '../hooks/useWeatherSimulation';
 import ThailandMap from '../components/map/ThailandMap';
-import WeatherLegend from '../components/map/WeatherLegend';
 import { X, Thermometer, CloudRain, Wind, Sprout, Layers } from 'lucide-react-native';
 
 // Unified type for display in Modal

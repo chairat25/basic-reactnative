@@ -50,18 +50,12 @@ export default function BottomTabNavigator() {
           }),
         },
 
-        // ─── Label Style ───
-        // ขนาดตัวอักษร 14px — อ่านง่ายสำหรับผู้สูงอายุ
         tabBarLabelStyle: {
           fontSize: 14,
           fontWeight: '600',
           marginTop: 2,
         },
-
-        // ─── General ───
-        // ซ่อน header เพราะแต่ละ screen มี header เอง
         headerShown: false,
-        // แสดง label เสมอ — ไม่พึ่งพาสีอย่างเดียว
         tabBarShowLabel: true,
       }}
     >
@@ -76,26 +70,18 @@ export default function BottomTabNavigator() {
               const IconComponent = item.icon;
               return (
                 <View
-                  // UX: เมื่อ tab active จะมีพื้นหลังสีเขียวอ่อน
-                  // เป็น indicator เพิ่มเติมนอกเหนือจากสี
-                  // ช่วยให้ผู้ใช้ที่มีปัญหาด้านการมองเห็นสี
-                  // สามารถแยกแยะ active tab ได้
                   className={`items-center justify-center rounded-xl px-4 py-1.5 ${
                     focused ? 'bg-green-100' : ''
                   }`}
                 >
                   <IconComponent
                     color={color}
-                    // ไอคอนขนาด 28px — ใหญ่พอให้เห็นชัด
                     size={28}
-                    // เส้นหนาขึ้นเล็กน้อยเมื่อ active
                     strokeWidth={focused ? 2.5 : 2}
                   />
                 </View>
               );
             },
-            // พื้นที่กดขั้นต่ำ 56px — เกินมาตรฐาน 44px
-            // เพื่อให้กดง่าย ลดการกดพลาด
             tabBarItemStyle: {
               paddingVertical: 4,
               minHeight: 56,
