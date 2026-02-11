@@ -1,16 +1,6 @@
 import { ChevronRight } from "lucide-react-native";
 import { Switch, Text, TouchableOpacity, View } from "react-native";
-
-export default function MenuItem({
-    icon: Icon,
-    label,
-    value,
-    onPress,
-    isToggle = false,
-    toggleValue = false,
-    onToggle,
-    isDestructive = false,
-}: {
+interface MenuItemProps {
     icon: any;
     label: string;
     value?: string;
@@ -19,7 +9,9 @@ export default function MenuItem({
     toggleValue?: boolean;
     onToggle?: (val: boolean) => void;
     isDestructive?: boolean;
-}) {
+}
+
+export default function MenuItem({icon: Icon,label,value,onPress,isToggle = false,toggleValue = false,onToggle,isDestructive = false,}: MenuItemProps) {
     return (
         <>
           <TouchableOpacity

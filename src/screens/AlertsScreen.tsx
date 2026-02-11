@@ -2,7 +2,11 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function AlertsScreen() {
+interface AlertsScreenProps {
+  navigation: any;
+}
+
+export default function AlertsScreen({ navigation }: AlertsScreenProps) {
   return (
     <SafeAreaView className="flex-1 bg-green-50">
       <View className="flex-1 justify-center items-center px-6">
